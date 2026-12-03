@@ -111,6 +111,13 @@ func equip_socket_hairstyle(style: int, color: Color = Color("#694333")) -> bool
 
 ## Preview-only: assemble the actual twelve-class modular character scene.
 ## Logical inventory, skill slots, class roles, and combat state are untouched.
+## Adds a helper to query whether a given slot currently holds active equipment.
+func has_equipment_in_slot(slot_name: String) -> bool:
+    if not _slots.has(slot_name):
+        return false
+    var slot := _slots[slot_name] as Node3D
+    return slot != null and slot.get_child_count() > 0
+
 func equip_visual_loadout(rarity: int) -> bool:
     if rarity < 0 or rarity > 5:
         return false
