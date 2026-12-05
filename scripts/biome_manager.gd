@@ -31,6 +31,8 @@ func set_biome(biome: int) -> void:
   env.ambient_light_color = COLORS[current_biome].lightened(0.35)
   env.ambient_light_energy = 0.65 if current_biome in [0, 5, 9] else 0.85
   env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+  env.fog_enabled = true
+  env.fog_light_color = COLORS[current_biome].darkened(0.5)
  if sun_light:
   sun_light.light_color = COLORS[current_biome].lightened(0.65)
   sun_light.light_energy = 0.85 if current_biome in [0, 5, 9] else 1.2
