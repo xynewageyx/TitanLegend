@@ -111,7 +111,15 @@ func equip_socket_hairstyle(style: int, color: Color = Color("#694333")) -> bool
 
 ## Preview-only: assemble the actual twelve-class modular character scene.
 ## Logical inventory, skill slots, class roles, and combat state are untouched.
-func equip_visual_loadout(rarity: int) -> bool:
+func equip_visual_loadout(loadout_data: Dictionary) -> void:
+    if loadout_data.has("hairstyle"):
+        equip_socket_hairstyle(int(loadout_data["hairstyle"]))
+    if loadout_data.has("armor") and loadout_data["armor"] is Dictionary:
+        var armor_dict: Dictionary = loadout_data["armor"]
+        var c_idx := CLASSES.find(hero_class)
+        if c_idx != -1:
+            for s_name in armor_dict:
+                equip_socket_armor(str(s_name), c_idx, int(armor_dict[s_name]))t(rarity: int) -> bool:
     if rarity < 0 or rarity > 5:
         return false
     var class_id: int = CLASSES.find(hero_class)
