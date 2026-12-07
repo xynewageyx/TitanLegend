@@ -14,7 +14,12 @@ const CLASS_TREES := {
  "ranger": ["precision", "wilderness", "trapper"],
  "priest": ["healing", "blessing", "light"],
  "assassin": ["shadow", "blades", "poison"],
- "death_knight": ["blood", "frost", "unholy"]
+ "death_knight": ["blood", "frost", "unholy"],
+ "warlock": ["curse", "demonology", "affliction"],
+ "druid": ["feral", "restoration", "balance"],
+ "shaman": ["elemental", "enhancement", "restoration"],
+ "bard": ["harmony", "dissonance", "tempo"],
+ "gladiator": ["arena", "vanguard", "brawler"]
 }
 const SKILL_ANIMATIONS := {
  "shield_bash": "shield_bash",
