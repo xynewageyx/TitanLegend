@@ -110,7 +110,7 @@ func _on_case_decision(case_id: String, result: Dictionary) -> void:
 		return
 	show_server_result(result)
 	if result.get("ok", false):
-		refresh_cases()
+		call_deferred("refresh_cases")
 
 func show_server_result(result: Dictionary) -> void:
 	if panel == null:
