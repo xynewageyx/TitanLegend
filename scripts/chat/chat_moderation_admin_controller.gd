@@ -49,7 +49,10 @@ func _ready() -> void:
 func _connect_transport() -> void:
 	if moderation_rpc_path.is_empty():
 		return
-	rpc_transport = get_node_or_null(moderation_rpc_path) as ChatModerationRpcServer
+	var target := get_node_or_null(moderation_rpc_path)
+	if target == null and has_node("ModerationRpc"):
+		target = get_node("ModerationRpc")
+	rpc_transport = target as ChatModerationRpcServer
 	if rpc_transport == null:
 		push_warning("Moderation RPC transport not found")
 		return
