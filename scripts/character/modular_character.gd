@@ -15,6 +15,10 @@ const CLASSES = [
 @export_enum("warrior", "paladin", "druid", "shaman", "hunter", "rogue",
     "mage", "warlock", "summoner", "priest", "brawler", "death_knight")
 var hero_class: String = "warrior"
+
+func get_class_index() -> int:
+    return max(0, CLASSES.find(hero_class))
+
 @export var skeleton_path: NodePath = NodePath("Skeleton3D")
 
 var _slots: Dictionary = {}
