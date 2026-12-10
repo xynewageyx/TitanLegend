@@ -47,9 +47,15 @@ func _ensure_slot(slot_name: String) -> Node3D:
             slots_root = Node3D.new()
             slots_root.name = "Slots"
             add_child(slots_root)
+            if Engine.is_editor_hint():
+                var owner_node := owner if owner != null else self
+                slots_root.owner = owner_node
         slot = Node3D.new()
         slot.name = slot_name
         slots_root.add_child(slot)
+        if Engine.is_editor_hint():
+            var owner_node := owner if owner != null else self
+            slot.owner = owner_node
     _slots[slot_name] = slot
     return slot
 
