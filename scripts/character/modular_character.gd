@@ -109,9 +109,9 @@ func equip_socket_hairstyle(style: int, color: Color = Color("#694333")) -> bool
         return false
     return bool(controller.call("equip_hairstyle", style, color))
 
-## Preview-only: assemble the actual twelve-class modular character scene.
-## Logical inventory, skill slots, class roles, and combat state are untouched.
-func equip_visual_loadout(rarity: int) -> bool:
+## Helper to check if a class is valid.
+func is_valid_class(class_name_str: String) -> bool:
+    return CLASSES.has(class_name_str)t(rarity: int) -> bool:
     if rarity < 0 or rarity > 5:
         return false
     var class_id: int = CLASSES.find(hero_class)
