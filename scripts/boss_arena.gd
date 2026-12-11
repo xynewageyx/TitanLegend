@@ -3,6 +3,8 @@ extends RefCounted
 const PALETTE = [Color("#ff652d"), Color("#4bcbe3"), Color("#bba06b"), Color("#55c86d"), Color("#fff0a3"), Color("#8655b8"), Color("#b6ecf0"), Color("#b9eaff"), Color("#7795ff"), Color("#e452ac")]
 
 static func decorate(parent: Node3D, biome: int, fusion: bool) -> void:
+ if not is_instance_valid(parent):
+  return
  var index: int = clampi(biome, 0, 9)
  var tint: Color = PALETTE[index]
  var arena := Node3D.new()
