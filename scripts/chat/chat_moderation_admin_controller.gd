@@ -24,6 +24,7 @@ func _ready() -> void:
 	refresh_button = Button.new()
 	refresh_button.text = "Sperrantraege aktualisieren"
 	refresh_button.pressed.connect(refresh_cases)
+	_connect_transport()
 	navigation.add_child(refresh_button)
 	previous_button = Button.new()
 	previous_button.text = "Zurueck"
@@ -43,7 +44,6 @@ func _ready() -> void:
 	evidence_output.custom_minimum_size.y = 180
 	evidence_output.placeholder_text = "Chatbeweise werden nur nach Serverfreigabe angezeigt."
 	layout.add_child(evidence_output)
-	_connect_transport()
 	_select_case(0)
 
 func _connect_transport() -> void:
