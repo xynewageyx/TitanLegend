@@ -50,6 +50,7 @@ func _connect_transport() -> void:
 	if moderation_rpc_path.is_empty():
 		return
 	rpc_transport = get_node_or_null(moderation_rpc_path) as ChatModerationRpcServer
+	set_multiplayer_authority(1)
 	if rpc_transport == null:
 		push_warning("Moderation RPC transport not found")
 		return
