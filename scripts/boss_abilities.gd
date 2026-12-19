@@ -76,9 +76,9 @@ static func affected_heroes(team: Node3D, element: int, fusion: bool) -> Array[i
  return affected
 
 static func _zone_shapes(element: int, fusion: bool) -> Array[Vector3]:
- var count: int = 1
- var width: float = 1.25
- var depth: float = 1.25
+ var half_w: float = 1.5 if fusion else 1.0
+ var half_d: float = 1.2 if fusion else 0.8
+ return [Vector3(0.0, half_w, half_d)].25
  match element:
   0: count = 3; width = 0.65; depth = 2.7
   1: count = 3; width = 1.15; depth = 1.15
