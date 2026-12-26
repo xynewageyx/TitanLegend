@@ -54,6 +54,7 @@ func _on_biome_changed(index: int) -> void:
  title_label.add_theme_color_override("font_color", colors[index].lightened(0.55))
  element_bar.color = colors[index].lightened(0.3)
  subtitle_label.text = "NEUES ELEMENTARGEBIET"
+ subtitle_label.add_theme_color_override("font_color", colors[index].lightened(0.75))
  if tween != null and tween.is_running():
   tween.kill()
  shade.visible = true
