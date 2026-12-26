@@ -45,6 +45,8 @@ func _ready() -> void:
 	layout.add_child(evidence_output)
 	_connect_transport()
 	_select_case(0)
+	if multiplayer.has_multiplayer_peer():
+		refresh_cases()
 
 func _connect_transport() -> void:
 	if moderation_rpc_path.is_empty():
