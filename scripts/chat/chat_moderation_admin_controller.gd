@@ -110,6 +110,8 @@ func _on_case_decision(case_id: String, result: Dictionary) -> void:
 		return
 	show_server_result(result)
 	if result.get("ok", false):
+			pending_cases.remove_at(selected_index)
+		_select_case(selected_index)
 		refresh_cases()
 
 func show_server_result(result: Dictionary) -> void:
