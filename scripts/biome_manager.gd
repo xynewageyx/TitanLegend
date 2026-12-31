@@ -11,7 +11,7 @@ func _ready() -> void:
  terrain = Node3D.new()
  terrain.name = "GeneratedTerrain"
  add_child(terrain)
- set_biome(BiomeType.NATURE)
+ set_biome(BiomeType.FIRE)
 func update_biome_from_stage(stage: int) -> void:
  # 12 areas x 100 stages; ten elements intentionally repeat in areas 11 and 12.
  # Later areas remain distinct through stage-based enemy and boss progression.
