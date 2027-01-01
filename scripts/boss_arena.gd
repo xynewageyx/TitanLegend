@@ -24,5 +24,5 @@ static func decorate(parent: Node3D, biome: int, fusion: bool) -> void:
  for i in range(8):
   var angle: float = TAU * float(i) / 8.0
   var marker_pos := Vector3(cos(angle) * 3.15, 0.035, sin(angle) * 3.15)
-  var marker := VisualFactory.box(arena, Vector3(0.75, 0.035, 0.18), marker_pos, tint)
+  var marker := VisualFactory.box(arena, Vector3(0.85, 0.035, 0.22), marker_pos, tint)
   marker.rotation.y = -angle
