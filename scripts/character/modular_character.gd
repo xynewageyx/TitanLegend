@@ -111,6 +111,10 @@ func equip_socket_hairstyle(style: int, color: Color = Color("#694333")) -> bool
 
 ## Preview-only: assemble the actual twelve-class modular character scene.
 ## Logical inventory, skill slots, class roles, and combat state are untouched.
+## Adds a helper to check if a class is currently configured as a tank.
+func is_tank_class() -> bool:
+    return hero_class == "warrior" or hero_class == "paladin" or hero_class == "death_knight"
+
 func equip_visual_loadout(rarity: int) -> bool:
     if rarity < 0 or rarity > 5:
         return false
